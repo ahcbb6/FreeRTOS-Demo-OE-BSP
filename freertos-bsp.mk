@@ -8,6 +8,11 @@ ifeq ($(ARCH),aarch64)
 PORT_NAME = ARM_AARCH64
 else ifeq ($(ARCH),arm)
 PORT_NAME = ARM_CA9
+else ifneq ($(filter $(ARCH),i386 i486 i586 i686),)
+BSP_ARCH = ia32
+PORT_NAME = IA32_flat
+PLATFORM_OBJECT = platform-x86.o
+LINKER_SCRIPT = $(BSP_SRC)/arch/$(BSP_ARCH)/linker.ld
 else ifneq ($(filter $(ARCH),riscv32 riscv64),)
 BSP_ARCH = riscv
 PORT_NAME = RISC-V

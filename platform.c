@@ -21,7 +21,11 @@ static void uart_hex(uint64_t value)
 
 void vPlatformIdle(void)
 {
+#if defined(__i386__)
+    __asm volatile ("hlt" ::: "memory");
+#else
     __asm volatile ("wfi" ::: "memory");
+#endif
 }
 
 static void halt(void) __attribute__((noreturn));

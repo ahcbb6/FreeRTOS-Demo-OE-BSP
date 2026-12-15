@@ -6,7 +6,17 @@
     #include "platform.h"
 #endif
 
-#if defined(__riscv)
+#if defined(__i386__)
+    #ifndef __ASSEMBLER__
+        extern uint32_t ulPlatformAPICClockHz;
+    #endif
+    #define configCPU_CLOCK_HZ ulPlatformAPICClockHz
+    #define configISR_STACK_SIZE 1024
+    #define configMAX_API_CALL_INTERRUPT_PRIORITY 10
+    #define configUSE_PORT_OPTIMISED_TASK_SELECTION 1
+    #define configUSE_COMMON_INTERRUPT_ENTRY_POINT 1
+    #define configSUPPORT_FPU 0
+#elif defined(__riscv)
     /* The upstream port uses this value as the mtime frequency. */
     #define configCPU_CLOCK_HZ 10000000
     #define configMTIME_BASE_ADDRESS 0x0200bff8UL
